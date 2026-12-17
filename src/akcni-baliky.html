@@ -5,13 +5,29 @@
 {% set noindex = not data.baliky.polozky %}
 {% block obsah %}
 {{ titulni(data.baliky.nadpis, 'zv28-cenik.jpg', 'Chata Zvonice pod sněhem', '50% 60%') }}
-<section class="sekce">
-  <div class="obal" data-odhal>
-    {% if data.baliky.perex %}<p class="perex stred" style="margin-top:0">{{ data.baliky.perex }}</p>{% endif %}
+<section class="sekce bal-sekce">
+  <div class="obal">
+    {% if data.baliky.perex %}<p class="perex stred" style="margin-top:0;margin-bottom:50px">{{ data.baliky.perex }}</p>{% endif %}
     {% if data.baliky.polozky %}
-    <div class="karty baliky">
-      {% for b in data.baliky.polozky %}{% include "_balicek.html" %}{% endfor %}
-    </div>
+    {% for b in data.baliky.polozky %}
+    {% set cr = b.cena | cena_rozdel %}{% set bl = b.text | bloky %}{% set dlouhy = bl | length > 4 %}
+    <article class="bal" id="{{ b.id }}" data-odhal>
+      {% if b.foto %}<div class="bal-foto">{{ img(b.foto, b.nadpis, sizes='(min-width: 900px) 44vw, 100vw', slot=False) }}</div>{% endif %}
+      <div class="bal-txt">
+        {% if b.stitek %}<p class="bal-stitek">{{ b.stitek }}</p>{% endif %}
+        <h2>{{ b.nadpis }}</h2>
+        {% if b.cena %}<p class="bal-cena"><b>{{ cr[0] }}</b>{% if cr[1] %} <span>/ {{ cr[1] }}</span>{% endif %}</p>{% endif %}
+        <div class="bal-popis">
+        {% for k in bl %}
+          {% if k.typ == 'p' %}<p{% if loop.first %} class="bal-uvod"{% endif %}>{{ k.text }}</p>
+          {% elif k.typ == 'h' %}<h3>{{ k.text }}</h3>
+          {% else %}<ul class="bal-seznam">{% for i in k.polozky %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+        {% endfor %}
+        </div>
+        <div class="akce"><a class="btn" href="{{ url('poptavka/') }}?balicek={{ b.nadpis | urlencode }}#formular">Poptat balíček</a><a class="odkaz" href="{{ url('cenik/') }}">Ceník pobytů</a></div>
+      </div>
+    </article>
+    {% endfor %}
     {% else %}
     <p class="perex stred">Nové akční nabídky pro Vás připravujeme. Zatím se podívejte na <a href="{{ url('cenik/') }}">ceník pobytů</a> nebo nám <a href="{{ url('poptavka/') }}">napište</a>.</p>
     {% endif %}

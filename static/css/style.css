@@ -470,3 +470,41 @@ body{font-weight:400}
 .rozbal-in{left:-14px;transform:translate(0,8px)}
 .rozbal:hover .rozbal-in,.rozbal:focus-within .rozbal-in{transform:translate(0,0)}
 .rozbal-in::after{left:60px}
+
+/* 17. 12. 2026 – akční balíčky přehledněji (Sommerová): výrazný název, menší cena, odstavce a odrážky */
+.bal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.bal+.bal{margin-top:clamp(70px,8vw,110px);padding-top:clamp(70px,8vw,110px);border-top:1px solid var(--linka)}
+.bal-foto{position:sticky;top:110px}
+.bal-foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.bal-stitek{font:400 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--akcent);margin:0 0 14px}
+.bal h2{font-size:clamp(32px,3.6vw,50px);line-height:1.06;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.bal-cena{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:22px 0 30px;padding:10px 16px;border:1px solid var(--linka);background:var(--pisek-2);font:400 14px/1.4 var(--sans);color:var(--tlum)}
+.bal-cena b{font:600 17px/1.3 var(--sans);color:var(--akcent)}
+.bal-popis{font-size:16px;color:var(--text)}
+.bal-popis .bal-uvod{font-size:18px;line-height:1.65;color:var(--tma)}
+.bal-popis h3{font:600 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--akcent);margin:30px 0 10px}
+.bal-seznam{list-style:none;margin:8px 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+.bal-seznam li{position:relative;padding-left:22px;font-size:15px;line-height:1.5}
+.bal-seznam li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--akcent)}
+.bal .akce{margin-top:30px}
+.kc-bal h3{font-size:23px;letter-spacing:.03em;line-height:1.15}
+.kc-bal .bal-cena{margin:14px 0 16px;padding:7px 12px;font-size:13px}
+.kc-bal .bal-cena b{font-size:15px}
+.kc-bal .bal-uvod{font-size:14.5px;color:var(--tlum)}
+.bal-odkazy{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:auto}
+@media (max-width:900px){
+  .bal{grid-template-columns:1fr}
+  .bal-foto{position:static}
+  .bal-foto img{aspect-ratio:4/3}
+  .bal-seznam{grid-template-columns:1fr}
+  .bal-popis .bal-uvod{font-size:17px}
+}
+/* jediný balíček na úvodu: karta na šířku, ne osamělá třetina */
+@media (min-width:901px){
+.baliky .kc-bal:only-child{grid-column:1/-1;flex-direction:row;max-width:980px;width:100%;justify-self:center}
+.baliky .kc-bal:only-child img{width:44%;aspect-ratio:auto;min-height:100%;flex:none}
+.baliky .kc-bal:only-child .kc-in{padding:42px 44px;justify-content:center}
+.baliky .kc-bal:only-child h3{font-size:30px}
+.baliky .kc-bal:only-child .bal-odkazy{margin-top:22px}
+}
+.kc-bal .bal-cena{align-self:flex-start}

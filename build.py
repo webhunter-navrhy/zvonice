@@ -200,6 +200,33 @@ def main():
         m = re.search(r"(?:shorts/|youtu\.be/|v=|embed/)([A-Za-z0-9_-]{11})", u or "")
         return m.group(1) if m else ""
 
+    # 17. 12. 2026 (Sommerová): text balíčku z adminu → odstavce, odrážky a mezititulky
+    def bloky(text):
+        out = []
+        for kus in re.split(r"\n\s*\n", (text or "").strip()):
+            for r in [r.strip() for r in kus.split("\n") if r.strip()]:
+                m = re.match(r"^[–\-•*·]\s*(.+)$", r)
+                if m:
+                    if out and out[-1]["typ"] == "ul" and not out[-1].get("uzavren"):
+                        out[-1]["polozky"].append(m.group(1))
+                    else:
+                        out.append({"typ": "ul", "polozky": [m.group(1)]})
+                elif r.endswith(":") and len(r) <= 60:
+                    out.append({"typ": "h", "text": r[:-1]})
+                else:
+                    if out and out[-1]["typ"] == "p" and not out[-1].get("uzavren"):
+                        out[-1]["text"] += " " + r
+                    else:
+                        out.append({"typ": "p", "text": r})
+            if out:
+                out[-1]["uzavren"] = True
+        return out
+    def cena_rozdel(c):
+        c = (c or "").strip()
+        h, _, z = c.partition(" / ")
+        return [h.strip(), z.strip()]
+    env.filters["bloky"] = bloky
+    env.filters["cena_rozdel"] = cena_rozdel
     env.globals.update(yt_id=yt_id, site=site, data=data, base=base, asset=asset, url=url, img=obr.img, img_url=obr.img_url,
                        og_url=og_url, jsonld=jsonld(site), titulek="", popis="", cesta="", noindex=False)
     # texty z administrace (_data/texty.json): T('k') text, TS('k') prostý text (titulek/popis), tab('k') tabulka, zapnuto('popup')
